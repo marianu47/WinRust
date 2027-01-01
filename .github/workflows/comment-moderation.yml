@@ -32,7 +32,7 @@ jobs:
       pull-requests: write
     steps:
       # these events always check out the default branch, never the code of a pull request
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: .github/moderation
           persist-credentials: false
