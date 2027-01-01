@@ -1,0 +1,76 @@
+# Free checks for security: the fork's own promises (FORK.md), known holes and licences of the crates, and CodeQL.
+# CodeQL needs a public repository (GitHub charges for it on private ones), so it is skipped on a private copy.
+# The actions are pinned to commits; Dependabot proposes newer ones.
+name: security
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 5 * * 1' # Mondays: new holes are published for old code too
+  workflow_dispatch:
+
+concurrency:
+  group: security-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  fork:
+    name: fork promises
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: No uploader, no elevated bar, no upstream updates
+        run: python3 -X utf8 scripts/check-fork.py
+
+  crates:
+    name: crates (${{ matrix.manifest }})
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        manifest: [Cargo.toml, plugins/rust-search/Cargo.toml] # two projects, two Cargo.lock files
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          rust-version: '1.95.0'
+          manifest-path: ${{ matrix.manifest }}
+          command: check advisories licenses sources
+
+  codeql:
+    name: codeql (${{ matrix.language }})
+    if: ${{ !github.event.repository.private }}
+    timeout-minutes: 90
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { language: rust, os: windows-latest } # on Linux the Windows-only code would be left out
+          - { language: actions, os: ubuntu-latest }
+    permissions:
+      contents: read
+      security-events: write # puts the results in the Security tab
+    env:
+      WINRUST_STUB_PAYLOAD: '1' # CodeQL runs build.rs, which otherwise wants the built plugins
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}

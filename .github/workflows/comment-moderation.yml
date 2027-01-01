@@ -20,6 +20,7 @@ permissions: {}
 jobs:
   moderate:
     if: >-
+      github.repository == 'HuhDept/WinRust' &&
       github.event.sender.type != 'Bot'
       && !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR","CONTRIBUTOR"]'),
         github.event.comment.author_association || github.event.issue.author_association)

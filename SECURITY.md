@@ -1,4 +1,7 @@
 # Security Policy
+## This is a fork
+Report holes in what this fork changed (see [FORK.md](FORK.md)) in the **Security** tab of this repository, not to WinRust.
+Everything below is upstream's policy, for holes that WinRust has too. This fork makes no promises about support or answers.
 ## Supported versions
 Security fixes are provided for the latest published release of WinRust.
 Older releases are unsupported; please update to the latest release before reporting an issue.

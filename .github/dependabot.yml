@@ -1,0 +1,16 @@
+# On a fork this file does nothing until Dependabot is switched on: Settings > Advanced Security.
+version: 2
+updates:
+  # Crates: only security fixes (limit 0 stops the ordinary updates, which would clash with upstream's Cargo.lock at every merge).
+  - package-ecosystem: cargo
+    directories: ['/', '/plugins/rust-search']
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

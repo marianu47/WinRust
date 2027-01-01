@@ -13,6 +13,7 @@ permissions: {}
 jobs:
   moderate:
     if: >-
+      github.repository == 'HuhDept/WinRust' &&
       (github.event.comment.author_association || github.event.issue.author_association) != 'MEMBER'
       && github.event.sender.type != 'Bot'
     timeout-minutes: 5
