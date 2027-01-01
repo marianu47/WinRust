@@ -185,7 +185,7 @@ unsafe fn end_app_impl(wins: &[HWND], dry: bool, skip: bool) {
         return;
     }
     for (i, pid) in pids.into_iter().enumerate() {
-        let p = OpenProcess(1, 0, pid); // PROCESS_TERMINATE; works on elevated apps when the bar itself runs elevated
+        let p = OpenProcess(1, 0, pid); // PROCESS_TERMINATE; refused for an administrator's app: the prompt below
         // Windows asks for rights only for the processes that own the windows (one prompt an app, as before). The
         // rest of the app is ended where that is allowed: a helper that is gone already, or one this bar may not
         // end, is passed over without a prompt each.

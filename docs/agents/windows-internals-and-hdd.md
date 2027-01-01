@@ -148,7 +148,7 @@ Targets: Windows 10 1809 LTSC (17763) / 21H2 LTSC (19044) / 22H2 (19045) and Win
     to Game Bar in Win10 1909): never emit `0xE8` speculatively on focus changes (that makes the emitter the last-input receiver
     and can leak into games or apps). Check `SendInput` return/error for UIPI blocks and degrade passively without retry loops.
     Distinguish `LLKHF_INJECTED` from `LLKHF_LOWER_IL_INJECTED` (the latter flags only lower-IL injection, not self-injection when
-    `topbar` runs elevated).
+    `topbar` was started as administrator).
   - *`SPI_SETWORKAREA` and stuck modifiers (`plugins/topbar/src/run/synth/stale.rs`, `placement/mod.rs`):* freeze `SPI_SETWORKAREA`
     while `QUNS_RUNNING_D3D_FULL_SCREEN` or `QUNS_BUSY` is active (hide or re-Z-order the bar instead of expanding the work area) and
     debounce launcher -> splash -> game transitions. Reset internal modifier state passively whenever `topbar` did not inject or
@@ -186,8 +186,8 @@ Targets: Windows 10 1809 LTSC (17763) / 21H2 LTSC (19044) / 22H2 (19045) and Win
 - **COM apartments.** `COINIT_APARTMENTTHREADED` on threads that own windows; `COINIT_MULTITHREADED` on UI Automation and worker
   threads; `#[implement]` objects used from an STA are not agile. Do not make outgoing COM calls while handling a sent message
   (`InSendMessage()`): post to yourself first, or the call fails with `RPC_E_CANTCALLOUT_ININPUTSYNCCALL` (`0x8001010D`).
-- **Elevated topbar and Medium Explorer.** topbar runs elevated (`src/install/topbar.rs:118`). COM servers in Explorer run at
-  Medium; calls from High can fail. Put such calls in a process that runs at Medium (the `rs-overlay` task of `rs-shell` is
+- **Elevated programs and Medium Explorer.** topbar runs at Medium in this fork, but somebody can start it as administrator. COM
+  servers in Explorer run at Medium; calls from High can fail. Put such calls in a process that runs at Medium (the `rs-overlay` task of `rs-shell` is
   registered with `highest: false`, `src/install/explorer/mod.rs:173`), never inside the synchronous `tray_proc`.
 - **Full shell start (`rs-shell`).** Signal `msgina: ShellReadyEvent` (`OpenEventW(EVENT_MODIFY_STATE, FALSE, ...)` + `SetEvent`) so
   Winlogon does not wait on the welcome screen; register with `SetShellWindow`/`SetProgmanWindow` (only `SetTaskmanWindow` is called

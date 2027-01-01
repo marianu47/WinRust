@@ -41,7 +41,7 @@ parts of Windows. Each program is its own exe; none of them links to another. Th
    install function, then deletes the folder. Only a cargo `target\release` build reads a `payload\` folder in the repository (two levels up); a `payload\` folder next to the installer is ignored.
 3. Every system change goes through the journal (`src/install/journal.rs`, format in `common/src/journal.rs`): the old value is
    written to `%ProgramFiles%\WinRust\journal\<plugin>.txt` first, and uninstall replays it. Failed first installs roll back at once.
-4. Updates: a SYSTEM scheduled task runs `WinRust.exe autoupdate watch` every hour (one check, then it exits). On the default Stable channel, it reads the signed manifest of the latest GitHub release,
+4. Updates (off in this fork: `install::TAKES_UPSTREAM` is false, see `FORK.md`): a SYSTEM scheduled task runs `WinRust.exe autoupdate watch` every hour (one check, then it exits). On the default Stable channel, it reads the signed manifest of the latest GitHub release,
    downloads only changed exes, and swaps each in by renaming the running one to `.old` (`src/update/`). The signing public key
    is `update-key.pub`. On a metered connection both channels ask before they download. The optional Developer channel checks anonymously. Unattended installation requires
    Developer auto-update, Notify only disabled, and a manifest verified with the separate `dev-update-key.pub`.

@@ -26,8 +26,8 @@ pub(super) fn is_standalone_updater() -> bool {
 }
 
 pub(super) fn probe() -> Result<Option<String>, String> {
-    if !i18n::install::RELEASES_FIT_CPU {
-        return Err(i18n::install::no_release_for_cpu());
+    if !i18n::install::RELEASES_FIT_BUILD {
+        return Err(i18n::install::no_release_for_build());
     }
     let nonce = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
     let work = env::temp_dir().join(format!("winrust-vercheck-{}-{nonce}", std::process::id()));
@@ -62,8 +62,8 @@ pub(super) fn check(work: &Path, approved: Option<&str>) -> Result<String, Strin
     if let Some(v) = approved && !dev_channel::stable_allowed_by_wait(v) {
         return Ok(tr!("installer.waiting_for_next_stable_release").into());
     }
-    if !i18n::install::RELEASES_FIT_CPU {
-        return Ok(i18n::install::no_release_for_cpu()); // not an error: the scheduled run still applies this build's own payload
+    if !i18n::install::RELEASES_FIT_BUILD {
+        return Ok(i18n::install::no_release_for_build()); // not an error: the scheduled run still applies this build's own payload
     }
     let running = env::current_exe().ok().and_then(|p| p.canonicalize().ok()).zip(self_exe().canonicalize().ok());
     let running_own = if running.is_some_and(|(running, own)| running == own) {
@@ -113,8 +113,8 @@ pub(crate) fn set_notify_only(on: bool) -> Result<String, String> {
 
 /// Turns automatic updates on or off: persists `AutoUpdate` in HKLM and enables or disables the scheduled task.
 pub(crate) fn set_autoupdate(on: bool) -> Result<String, String> {
-    if on && !i18n::install::RELEASES_FIT_CPU {
-        return Err(i18n::install::no_release_for_cpu());
+    if on && !i18n::install::RELEASES_FIT_BUILD {
+        return Err(i18n::install::no_release_for_build());
     }
     run("reg", &["add", ARP, "/v", "AutoUpdate", "/t", "REG_DWORD", "/d", if on { "1" } else { "0" }, "/f"])?;
     if on {

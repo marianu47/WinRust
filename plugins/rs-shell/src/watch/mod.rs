@@ -1,6 +1,6 @@
 //! Event-driven Win32 process/registry wait primitives with RAII handles.
 //!
-//! Trade-off (UIPI / elevation): `rs-shell` runs non-elevated while `topbar.exe` may run elevated (`HighestAvailable`).
+//! Trade-off (UIPI / elevation): `rs-shell` runs non-elevated while `topbar.exe` may run elevated (started as administrator).
 //! `OpenProcess(SYNCHRONIZE)` on an elevated process returns `ERROR_ACCESS_DENIED`; in that case we fall back to bounded
 //! polling (1 s in shell mode, 3 s in overlay mode) while still waiting instantaneously on every accessible handle
 //! (such as `rust-explorer --desktop`, which always runs with the user token).

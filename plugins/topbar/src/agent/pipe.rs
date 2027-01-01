@@ -1,4 +1,4 @@
-//! The pipe between `topbar --hook` (the user's rights) and the running bar (elevated). The client talks only to a
+//! The pipe between `topbar --hook` (the user's rights) and the running bar. The client talks only to a
 //! server that is this very exe: another program holding the name gets nothing and can answer nothing.
 use super::{CAN_SHOW, Card, event, lock};
 use std::io::{Read, Write};

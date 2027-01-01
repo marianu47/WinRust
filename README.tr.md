@@ -33,6 +33,9 @@
 
 <p align="center"><img src="docs/screenshots/taskbar.webp" alt="Normal stilinde WinRust masaüstü. Mavi ve turuncu duvar kâğıdının üzerinde Rust Explorer ve Ayarlar, altta uygulama simgelerini, işlemciyi ve belleği gösteren çubuk" width="100%"></p>
 
+> [!NOTE]
+> **Bu bir çataldır (fork).** Ekran görüntüleri hiçbir yere yüklenmez, çubuk yönetici izni olmadan çalışır ve özgün projenin güncellemeleri kapalıdır. Bkz. [FORK.md](FORK.md) (İngilizce).
+
 > [!WARNING]
 > **Başlamadan önce okuyun.** WinRust, Windows Search hizmetini devre dışı bırakır, görev çubuğunu gizler ve Explorer’ın Windows kabuğu olarak çalışmasını durdurabilir. Çalıştırılabilir dosyada kod imzası bulunmadığından SmartScreen uyarı verir. Kurulum programı önce bir geri yükleme noktası oluşturmaya çalışır. Windows bunu yalnızca Sistem Koruması açıksa ve 24 saatte en fazla bir kez yapar. Bu nedenle WinRust’ı önce yedek bir bilgisayarda veya sanal makinede deneyin.
 >

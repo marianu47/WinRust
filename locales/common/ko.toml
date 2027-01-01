@@ -95,6 +95,7 @@
 "common_lib.purge" = "앱 제거"
 "common_lib.is_still_running_the_old_version" = "{}이(가) 아직 이전 버전으로 실행 중입니다"
 "common_lib.no_arm64_releases_build_the_newer_versio" = "ARM64 릴리스가 없습니다. 새 버전은 소스에서 빌드하세요."
+"common_lib.fork_takes_no_upstream_updates" = "포크 버전이므로 원본 프로젝트의 업데이트를 받지 않습니다. 새 버전은 소스에서 빌드하세요."
 "common_lib.update_failed_github_rate_limit_reached" = "업데이트 실패: GitHub 요청 한도에 도달했습니다. 잠시 후 다시 시도하세요."
 "common_lib.update_failed_no_internet_connection_or" = "업데이트 실패: 인터넷 연결이 없거나 GitHub에 연결할 수 없습니다."
 "common_lib.update_failed_connection_to_github_timed" = "업데이트 실패: GitHub 연결 시간이 초과되었습니다. 다시 시도하세요."

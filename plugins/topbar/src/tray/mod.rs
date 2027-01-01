@@ -49,7 +49,7 @@ pub(crate) fn rect_changed(prev: Option<[i32; 4]>, cur: [i32; 4]) -> bool {
     prev != Some(cur)
 }
 
-/// Inbound messages allowed through UIPI on our elevated `Shell_TrayWnd` host (includes `NOTIFY_STATE = 0x4EF` for `SHQueryUserNotificationState`).
+/// Inbound messages allowed through UIPI on our `Shell_TrayWnd` host, for a bar started as administrator (includes `NOTIFY_STATE = 0x4EF` for `SHQueryUserNotificationState`).
 pub(super) fn host_allowed_msgs(sh_msg: u32) -> [u32; 10] {
     [WM_COPYDATA, SET_OVERLAY, progress::SET_VALUE, progress::SET_STATE, THUMBBAR_ADD, THUMBBAR_UPDATE, THUMBBAR_SET_IMAGELIST, DESKTOP_SWIPE, sh_msg, proc::NOTIFY_STATE]
 }
@@ -66,7 +66,7 @@ pub(super) unsafe fn create_host() {
     if !host.is_null() {
         reserve::start_if_requested();
     }
-    // The bar may run elevated while apps and explorer do not; UIPI would drop their messages (icon data and QUNS 0x4EF).
+    // A bar started as administrator is above apps and explorer; UIPI would drop their messages (icon data and QUNS 0x4EF).
     for m in host_allowed_msgs(SH_MSG.get()) {
         if m != 0 { ChangeWindowMessageFilterEx(host, m, MSGFLT_ALLOW, null_mut()); }
     }

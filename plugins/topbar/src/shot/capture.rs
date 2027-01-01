@@ -1,6 +1,5 @@
 use super::*;
 
-use super::upload::{send};
 use windows::Win32::UI::Shell::FOLDERID_Pictures;
 
 /// The rectangle PrtSc captures `(x, y, w, h)` from the virtual desktop and the primary display (#3813).
@@ -158,7 +157,7 @@ pub(crate) unsafe fn save_bitmap(bmp: HBITMAP, app: &str, file: bool) -> Option<
         DeleteObject(bmp);
     }
     // posted: the bar says it after whatever the caller says about a None
-    shotcfg::outcome(disk, saved, clip, false).unwrap_or_else(|on_clipboard| {
+    shotcfg::outcome(disk, saved, clip).unwrap_or_else(|on_clipboard| {
         PostMessageW(BAR.load(Relaxed) as HWND, SNIP, 12, on_clipboard as isize);
         None
     })
@@ -167,38 +166,6 @@ pub(crate) unsafe fn save_bitmap(bmp: HBITMAP, app: &str, file: bool) -> Option<
 /// A path in `dir` that does not exist yet: a series within one second must not overwrite itself.
 fn unique_path(dir: &std::path::Path, stem: &str, ext: &str) -> PathBuf {
     (1..).map(|n| dir.join(if n == 1 { format!("{stem}.{ext}") } else { format!("{stem} ({n}).{ext}") })).find(|p| !p.exists()).unwrap_or_default()
-}
-
-/// Uploads a selection (`bmp` is freed) to litterbox, keeping it for `expiry`; `upload_notice` says how it went.
-pub(crate) unsafe fn upload_bitmap(bmp: HBITMAP, app: &str, expiry: shotup::Expiry) {
-    let mut t: SYSTEMTIME = zeroed();
-    GetLocalTime(&mut t);
-    let c = cfg();
-    let (ext, mime) = [("png", "image/png"), ("jpg", "image/jpeg"), ("webp", "image/webp")][opt(Opt::ShotFormat).min(2) as usize];
-    let stem = shotcfg::file_name(&c.name, [t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond], app);
-    let name = shotup::safe_name(&format!("{stem}.{ext}"));
-    let dir = std::env::temp_dir();
-    let _ = winrust_common::user_fs::create_dir_all(&dir);
-    let path = unique_path(&dir, &format!("winrust-upload-{}-{stem}", std::process::id()), ext);
-    let bytes = if encode(bmp, &path, ext) { std::fs::read(&path).ok() } else { None };
-    let _ = winrust_common::user_fs::remove_file(&path);
-    DeleteObject(bmp);
-    match bytes {
-        Some(bytes) => {
-            if BAR.load(Relaxed) != 0 {
-                PostMessageW(BAR.load(Relaxed) as HWND, SNIP, 15, 0);
-            }
-            send(expiry, name, mime, bytes);
-        }
-        None => {
-            if let Ok(mut u) = super::upload::UPLOADED.lock() {
-                *u = Some(Err(tr!("topbar.could_not_prepare_the_screenshot").to_string()));
-            }
-            if BAR.load(Relaxed) != 0 {
-                PostMessageW(BAR.load(Relaxed) as HWND, SNIP, 4, 0);
-            }
-        }
-    }
 }
 
 /// Puts `bmp` directly on the clipboard (`CF_BITMAP`, which takes ownership on success; frees it on failure).
@@ -287,7 +254,7 @@ fn primary_bounds_rejects_non_positive_dimensions() {
 #[cfg(test)]
 #[test]
 fn only_prtsc_and_island_use_scoped_capture() {
-    assert!(include_str!("upload.rs").contains("screenshot_scope(prtsc_primary())"));
+    assert!(include_str!("messages.rs").contains("screenshot_scope(prtsc_primary())"));
     assert!(include_str!("../startup.rs").contains("screenshot();")); // --shot keeps the whole desktop
 }
 

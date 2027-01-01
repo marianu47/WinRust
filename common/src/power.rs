@@ -49,8 +49,9 @@ impl Action {
     }
 }
 
+/// How a program started by `run_elevated` ended.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum ElevatedOutcome {
+pub enum ElevatedOutcome {
     Succeeded,
     Cancelled,
     Failed(i32),
@@ -82,7 +83,9 @@ fn format_args(args: &[&str]) -> String {
         .join(" ")
 }
 
-fn run_elevated(exe: &str, params: &str) -> ElevatedOutcome {
+/// Asks for administrator rights (the UAC prompt), runs `exe` without a window and waits until it ends: call from a worker
+/// thread. `Cancelled`: the user said no.
+pub fn run_elevated(exe: &str, params: &str) -> ElevatedOutcome {
     use windows_sys::Win32::{
         Foundation::{ERROR_CANCELLED, GetLastError, WAIT_OBJECT_0},
         System::{

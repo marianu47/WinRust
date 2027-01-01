@@ -41,8 +41,6 @@ pub(super) fn start_logo_index(raw: u32) -> usize {
 
 pub(super) fn wheel_window_index(raw: u32) -> usize { match raw { 2 => 1, 1 => 2, _ => 0 } }
 pub(super) fn wheel_window_value(idx: usize) -> u32 { [0, 2, 1].get(idx).copied().unwrap_or(0) }
-pub(super) fn shot_autoupload_index(raw: u32) -> usize { if raw <= 4 { raw as usize } else { 0 } }
-pub(super) fn shot_autoupload_value(idx: usize) -> u32 { if idx <= 4 { idx as u32 } else { 0 } }
 
 pub(super) fn choices(id: u8) -> (Vec<String>, Option<usize>) {
     let idx = |arr: &[u32], val: u32| arr.iter().position(|&v| v == val);
@@ -143,7 +141,6 @@ pub(super) fn choices(id: u8) -> (Vec<String>, Option<usize>) {
             tr!("rust_settings.off_14").into(),
         ], Some(toast_mode_index(read_opt(NO_TOASTS_FILE)))),
         37 => (vec![tr!("rust_settings.wheel_off").into(), tr!("rust_settings.wheel_minimize_original").into(), tr!("rust_settings.wheel_max_restore_min").into()], Some(wheel_window_index(read_opt("topbar-wheel-window.txt")))),
-        38 => (vec![tr!("rust_settings.off_12").into(), tr!("rust_settings.k_1_hour").into(), tr!("rust_settings.k_12_hours").into(), tr!("rust_settings.k_24_hours").into(), tr!("rust_settings.k_72_hours").into()], Some(shot_autoupload_index(read_opt(super::SHOT_AUTOUPLOAD_FILE)))),
         _ => super::editors::extra_choices(id).unwrap_or((vec![], None)),
     }
 }
@@ -189,7 +186,6 @@ pub(super) fn choose(owner: HWND, id: u8, i: usize) {
         34 => write_opt(NO_TOASTS_FILE, toast_mode_value(i), 0),
         35 => write_opt("topbar-never-combine.txt", i.min(2) as u32, 0),
         37 => write_opt("topbar-wheel-window.txt", wheel_window_value(i), 0),
-        38 => { if let Some(d) = appdata_dir() { super::set_shot_autoupload_in(&d, shot_autoupload_value(i)); } reload_topbar(0); }
         _ => { super::editors::extra_choose(id, i); }
     }
 }

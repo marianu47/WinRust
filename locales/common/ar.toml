@@ -103,6 +103,7 @@
 "common_lib.purge" = "التطهير"
 "common_lib.is_still_running_the_old_version" = "{} لا يزال يعمل بالإصدار القديم"
 "common_lib.no_arm64_releases_build_the_newer_versio" = "لا توجد إصدارات ARM64: ابنِ الإصدار الأحدث من المصدر."
+"common_lib.fork_takes_no_upstream_updates" = "هذه نسخة متفرعة: لا تأخذ تحديثات المشروع الأصلي. ابنِ الإصدار الأحدث من المصدر."
 "common_lib.update_failed_github_rate_limit_reached" = "فشل التحديث: تم بلوغ حد معدل GitHub. حاول مرة أخرى لاحقًا."
 "common_lib.update_failed_no_internet_connection_or" = "فشل التحديث: لا يوجد اتصال بالإنترنت أو تعذر الوصول إلى GitHub."
 "common_lib.update_failed_connection_to_github_timed" = "فشل التحديث: انتهت مهلة الاتصال بـ GitHub. حاول مرة أخرى."

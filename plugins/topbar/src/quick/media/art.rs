@@ -2,7 +2,7 @@
 
 /// Bumped for each new cover in `ART_DATA`; 0 = the track has none.
 pub(crate) static ART: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
-/// The cover's bytes. Never written to disk: the bar is elevated, and a link could wait at any name in %TEMP%.
+/// The cover's bytes. Never written to disk: the bar may be elevated, and a link could wait at any name in %TEMP%.
 pub(crate) static ART_DATA: std::sync::Mutex<Vec<u8>> = std::sync::Mutex::new(Vec::new());
 
 /// Saves the playing track's cover once per track. A player that hands it over late is asked again next time.

@@ -103,6 +103,7 @@
 "common_lib.purge" = "Удалить приложения"
 "common_lib.is_still_running_the_old_version" = "{} всё ещё запущен в старой версии"
 "common_lib.no_arm64_releases_build_the_newer_versio" = "Для ARM64 нет готовых выпусков: соберите новую версию из исходников."
+"common_lib.fork_takes_no_upstream_updates" = "Это форк: обновления исходного проекта он не ставит. Новую версию соберите из исходного кода."
 "common_lib.up_to_date" = "{}: всё актуально"
 "common_lib.update_failed_github_rate_limit_reached" = "Ошибка обновления: превышен лимит запросов GitHub. Попробуйте позже."
 "common_lib.update_failed_no_internet_connection_or" = "Ошибка обновления: нет подключения к интернету или не найден GitHub."

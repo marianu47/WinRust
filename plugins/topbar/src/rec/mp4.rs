@@ -31,7 +31,7 @@ unsafe fn made<T: Interface>(f: impl FnOnce(*mut *mut c_void) -> HRESULT) -> Res
 
 impl Mf {
     pub(super) unsafe fn load() -> Option<Mf> {
-        // from System32 only: the bar runs elevated
+        // from System32 only: never a DLL from a folder in PATH
         let dll = |name: &str| LoadLibraryExW(crate::wide(name).as_ptr(), null_mut(), 0x800);
         let (plat, rw) = (dll("mfplat.dll"), dll("mfreadwrite.dll"));
         if plat.is_null() || rw.is_null() {

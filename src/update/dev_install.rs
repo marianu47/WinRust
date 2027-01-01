@@ -28,6 +28,7 @@ pub(crate) fn sync_watch_task() -> Result<(), String> {
 }
 
 pub(crate) fn set_dev_autoupdate(on: bool) -> Result<String, String> {
+    if on && !i18n::install::TAKES_UPSTREAM { return Err(DevError::Fork.message()); }
     run("reg", &["add", ARP, "/v", DEV_AUTO_UPDATE_VALUE, "/t", "REG_DWORD", "/d", if on { "1" } else { "0" }, "/f"])?;
     sync_watch_task()?;
     let msg = if on {
@@ -157,6 +158,7 @@ fn finish_dev_swap(
 /// Signed install from the Ed25519-verified rolling `dev` pre-release.
 /// When `unattended == true`, revalidates opt-in, auto-update, notify-only, and signing key before downloading AND before swapping.
 pub(crate) fn install_signed_dev(commit_sha: &str, run_id: u64, unattended: bool) -> Result<String, String> {
+    if !i18n::install::TAKES_UPSTREAM { return Err(DevError::Fork.message()); }
     if !dev_signing_configured() { return Err(DevError::SigningKeyMissing.message()); }
     if unattended && !unattended_signed_allowed(update_channel(), dev_autoupdate_enabled(), dev_notify_only_enabled(), true) {
         return Err("unattended developer auto-update is disabled".into());
@@ -206,6 +208,7 @@ pub(crate) fn install_unsigned_dev_with_consent(
     artifact_id: u64,
     confirm: impl FnOnce(&DevBuild) -> bool,
 ) -> Result<String, String> {
+    if !i18n::install::TAKES_UPSTREAM { return Err(DevError::Fork.message()); }
     let (interactive, is_system) = session_interactive_and_system();
     verify_unsigned_consent(interactive, is_system, true)?;
     if !dev_updates::is_valid_commit_sha(commit_sha) || run_id == 0 || artifact_id == 0 {

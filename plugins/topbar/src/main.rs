@@ -51,7 +51,6 @@ mod devbat; // the battery of connected mice, headsets and controllers
 mod run;
 mod snip; // which capture hotkey the bar owns (pure: host-tested)
 mod shotcfg; // screenshot settings and names (pure: host-tested)
-mod shotup; // litterbox upload (pure: host-tested)
 mod shot;
 mod lang;
 mod settings;

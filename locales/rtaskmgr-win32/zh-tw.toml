@@ -122,7 +122,7 @@
 "rtaskmgr.stops_windows_update_bits_delivery_optim" = "停止 Windows Update、BITS、傳遞最佳化、列印與遙測；關閉 OneDrive、Teams、Dropbox、Google Drive、手機連結與小工具；開啟期間，使用超過半個核心的背景程式會套用效率模式（需搭配 topbar）。按一下「停用」會重新啟動所有項目。"
 "rtaskmgr.closes_steam_epic_battle_net_ea_ubisoft" = "關閉 Steam、Epic、Battle.net、EA、Ubisoft、GOG、Overwolf、Xbox 與 Game Bar，並停止其相關服務。按一下「停用」會重新啟動這些啟動器。"
 "rtaskmgr.drops_the_standby_list_cached_file_data" = "清空待命清單（無人持有的快取檔案資料），類似 ISLC。當可用記憶體不足時，有助於減少遊戲卡頓。"
-"rtaskmgr.the_topbar_checks_memory_every_10_s_and" = "topbar 每 10 秒檢查一次記憶體，當可用記憶體低於 5%（至少 512 MB）且快取超過 1 GB 時自動清除快取；每分鐘最多執行一次。"
+"rtaskmgr.while_open_task_manager_checks_memory" = "工作管理員開啟期間，每 10 秒檢查一次記憶體，當可用記憶體低於 5%（至少 512 MB）且快取超過 1 GB 時自動清除快取；每分鐘最多執行一次。"
 "rtaskmgr.programs_with_all_windows_minimized_get" = "所有視窗皆已最小化的程式會進入效率模式，記憶體不足時 Windows 會先從它們回收記憶體。還原視窗後立即恢復全速。不影響正在播放或錄製聲音、忙碌中或僅在系統匣中的程式。"
 "rtaskmgr.the_windows_start_menu_widgets_and_phone" = "Windows 開始功能表、小工具與手機連結將不會啟動（由 topbar 取代）。通知與文字輸入不受影響。"
 "rtaskmgr.disables_updater_services_and_tasks_of_a" = "停用 Adobe、Mozilla、Dropbox、CCleaner、Opera、Apple、Zoom、OneDrive 的更新服務與排程工作；改由 winget 每週統一更新所有應用程式。瀏覽器仍會自行更新。"

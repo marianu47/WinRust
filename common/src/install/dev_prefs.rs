@@ -20,7 +20,7 @@ pub const fn dev_notify_only_enabled_for(reg_value: Option<u32>) -> bool {
 }
 
 pub fn dev_autoupdate_enabled() -> bool {
-    dev_autoupdate_enabled_for(crate::reg::get_dword(ARP_KEY, DEV_AUTO_UPDATE_VALUE))
+    super::TAKES_UPSTREAM && dev_autoupdate_enabled_for(crate::reg::get_dword(ARP_KEY, DEV_AUTO_UPDATE_VALUE))
 }
 
 pub fn dev_notify_only_enabled() -> bool {

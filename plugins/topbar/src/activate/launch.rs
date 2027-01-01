@@ -121,8 +121,8 @@ pub(crate) unsafe fn open_game_bar() {
 }
 
 /// Starts a Store app by its app id. false = it did not start (the caller falls back to explorer).
-/// The activation manager starts the app with the CALLER's token. The bar runs elevated (the logon task), so a Store app
-/// opened from it (Terminal, Notepad) came up as administrator, and an elevated app cannot receive files dragged in
+/// The activation manager starts the app with the CALLER's token. From a bar started as administrator, a Store app
+/// (Terminal, Notepad) came up as administrator, and an elevated app cannot receive files dragged in
 /// from normal windows (UIPI). Elevated, the bar therefore has `topbar --activate <id>` do it with the desktop user's token.
 /// Never with the bar's admin token: when the helper cannot start, false lets the caller's own fallback run.
 pub(crate) unsafe fn activate_app(aumid: &str) -> bool {

@@ -154,6 +154,9 @@ fn main() {
     if bring_running_forward(hidden) {
         return; // одно окно, как у системного диспетчера: каждый Ctrl+Shift+Esc не плодит копии (#172)
     }
+    if sys::is_admin() {
+        std::thread::spawn(winrust_common::mem::auto_loop); // the Speed page's switch: only an administrator may drop the cache
+    }
     nwg::enable_visual_styles();
     nwg::init().expect("не удалось инициализировать Win32");
     let scale = nwg::scale_factor();

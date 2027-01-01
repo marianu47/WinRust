@@ -61,22 +61,13 @@ unsafe fn selection_pixels(s: &St) -> Option<(Vec<u8>, i32, i32)> {
 pub(super) enum CompleteKind {
     Copy,
     AutoCopy,
-    AutoUpload(crate::shotup::Expiry),
     Save,
     Edit,
     Pin,
-    Upload(crate::shotup::Expiry),
 }
 
 pub(super) fn auto_complete_kind(video: bool) -> Option<CompleteKind> {
-    match crate::shot::auto_copy::resolve_auto_action(
-        crate::opt(crate::Opt::ShotAutoCopy) != 0,
-        crate::opt(crate::Opt::ShotAutoUpload),
-        video,
-    )? {
-        crate::shot::auto_copy::AutoAction::Copy => Some(CompleteKind::AutoCopy),
-        crate::shot::auto_copy::AutoAction::Upload(e) => Some(CompleteKind::AutoUpload(e)),
-    }
+    crate::shot::auto_copy::copies_at_once(crate::opt(crate::Opt::ShotAutoCopy) != 0, video).then_some(CompleteKind::AutoCopy)
 }
 
 pub(super) unsafe fn complete(hw: HWND, kind: CompleteKind) {
@@ -107,13 +98,6 @@ pub(super) unsafe fn complete(hw: HWND, kind: CompleteKind) {
             }
         }
         CompleteKind::Pin => pin::spawn_pinned_window(piece, vx + r.left, vy + r.top, r.w(), r.h()),
-        CompleteKind::Upload(expiry) => crate::upload_bitmap(piece, &app, expiry),
-        CompleteKind::AutoUpload(expiry) => {
-            if crate::shot::auto_copy::wants_file(crate::opt(crate::Opt::ShotNoFile)) {
-                let _ = crate::shot::save_file(piece, &app);
-            }
-            crate::upload_bitmap(piece, &app, expiry);
-        }
     }
 }
 
@@ -131,7 +115,7 @@ pub(super) unsafe fn set_video(hw: HWND, video: bool) {
         s.video_anim = Some(Instant::now());
         text_tool::commit(s);
         s.tool = None; s.tool_anim = None; s.ocr = None; text::cancel_overlay();
-        menu::dismiss(s); s.close_upload();
+        menu::dismiss(s);
         if s.mode == Mode::Full { s.sel = Some(full_rect(s)); }
         if s.sel.is_some() { s.sel_bar_at = Some(Instant::now()); }
     });
@@ -163,7 +147,7 @@ pub(super) unsafe fn set_mode(hw: HWND, mode: Mode) {
         }
         s.mode = mode;
         s.tool = None; s.tool_anim = None; s.ocr = None; text::cancel_overlay();
-        s.hover_sel = None; s.hover_ink = None; menu::dismiss(s); s.close_upload();
+        s.hover_sel = None; s.hover_ink = None; menu::dismiss(s);
         s.sel_pressed = false;
         s.sel_press_anim = None;
         s.strokes.clear();
@@ -216,7 +200,7 @@ pub(super) unsafe fn handle_sel_action(hw: HWND, act: SelAction) {
                     s.undone.clear();
                     s.active_stroke = None;
                     s.tool = None; s.tool_anim = None; s.ocr = None; text::cancel_overlay();
-                    s.hover_sel = None; s.hover_ink = None; s.close_upload();
+                    s.hover_sel = None; s.hover_ink = None;
                     s.sel_pressed = false;
                     s.sel_press_anim = None;
                 }
@@ -232,10 +216,6 @@ pub(super) unsafe fn handle_sel_action(hw: HWND, act: SelAction) {
             InvalidateRect(hw, null(), 0);
         }
         SelAction::Record => record(hw),
-        SelAction::Upload => {
-            ST.with_borrow_mut(|slot| if let Some(s) = slot.as_mut() { menu::dismiss(s); s.upload_menu = !s.upload_menu; s.hover_expiry = None; });
-            InvalidateRect(hw, null(), 0);
-        }
         SelAction::Copy => complete(hw, CompleteKind::Copy),
         SelAction::Save => complete(hw, CompleteKind::Save),
         SelAction::Edit => complete(hw, CompleteKind::Edit),
@@ -246,7 +226,7 @@ pub(super) unsafe fn handle_sel_action(hw: HWND, act: SelAction) {
                 let s = slot.as_mut()?;
                 text_tool::commit(s);
                 let px = unsafe { selection_pixels(s) }?;
-                s.tool = None; s.tool_anim = None; s.close_upload();
+                s.tool = None; s.tool_anim = None;
                 s.ocr = Some(ocr_ui::OcrState::loading());
                 Some(px)
             });

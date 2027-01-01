@@ -20,7 +20,7 @@ fn how() -> String {
     tr!("rust_settings.in_the_browser_right_click_a_picture_and").into()
 }
 
-/// Opens one of `SITES`. Through explorer.exe with the desktop user's token: the bar runs elevated and starts this window, and
+/// Opens one of `SITES`. Through explorer.exe with the desktop user's token: an elevated bar may have started this window, and
 /// the browser must not inherit that.
 pub(crate) fn open_site(url: &'static str) {
     use winrust_common::launch::{executable_args, system_program};

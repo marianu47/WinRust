@@ -192,10 +192,11 @@ pub(crate) fn bar_install() -> Result<(), String> {
         }
         let _ = winrust_common::launch::program(&rsh.to_string_lossy());
         run(dst.to_str().unwrap(), &["--restore"])?; // clean state in case a killed instance left the taskbar hidden
-        // The bar runs elevated (a task with the highest run level starts it at logon without a UAC prompt): that lets it close
-        // elevated windows and click elevated apps' tray icons. It starts everything else through explorer, i.e. unelevated.
-        // Fallback when the task cannot be made: the plain Run key and a normal-rights bar.
-        if user_task("topbar", &dst, "", true, crate::task::When::Logon).is_ok() && crate::task::run("topbar").is_ok() {
+        // The bar runs with the user's normal rights, like every program it starts. What needs an administrator (closing an
+        // elevated window, Mullvad's service, the cleaners) asks for it with a UAC prompt at that moment (elevate.rs).
+        // Registering replaces the elevated task an upstream install left under the same name.
+        // Fallback when the task cannot be made: the plain Run key.
+        if logon_task("topbar", &dst) && crate::task::run("topbar").is_ok() {
             let _ = reg_del_val(RUN_KEY, "topbar");
         } else {
             WARN.lock().unwrap().push(tr!("installer.topbar_task_was_not_created_it_starts_vi").into());

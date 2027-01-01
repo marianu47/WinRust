@@ -5,13 +5,18 @@ use crate::tr;
 /// Official signed releases base URL.
 pub const RELEASE_BASE: &str = "https://github.com/HuhDept/WinRust/releases";
 
-/// Releases carry x64 exes only. A build for another CPU must not take them: the updater would replace its native programs
-/// with emulated ones. Such a build is updated by building a newer one and running it.
-pub const RELEASES_FIT_CPU: bool = super::releases_fit_arch(std::env::consts::ARCH);
+/// This is a fork (FORK.md): upstream's releases and developer builds are not its updates. They would put back the programs
+/// this fork changed: the bar that runs elevated and the screenshot uploader.
+pub const TAKES_UPSTREAM: bool = false;
 
-/// What the update checks answer when `RELEASES_FIT_CPU` is false.
-pub fn no_release_for_cpu() -> String {
-    tr!("common_lib.no_arm64_releases_build_the_newer_versio").into()
+/// Releases carry x64 exes only. A build for another CPU must not take them: the updater would replace its native programs
+/// with emulated ones. Such a build, like a fork's, is updated by building a newer one and running it.
+pub const RELEASES_FIT_BUILD: bool = TAKES_UPSTREAM && super::releases_fit_arch(std::env::consts::ARCH);
+
+/// What the update checks answer when `RELEASES_FIT_BUILD` is false.
+pub fn no_release_for_build() -> String {
+    let why = if TAKES_UPSTREAM { tr!("common_lib.no_arm64_releases_build_the_newer_versio") } else { tr!("common_lib.fork_takes_no_upstream_updates") };
+    why.into()
 }
 
 /// Parses a strict numeric version token like `v0.8.7` or `0.8.7` into numeric components.
@@ -137,7 +142,7 @@ fn parse_manifest_http_response(ok: bool, stdout: &str, stderr: &str) -> Result<
 /// Fetches the latest Stable release version from `manifest.txt` over stdout (no temp files or state writes).
 pub fn latest_stable_version() -> Result<String, String> {
     use std::os::windows::process::CommandExt;
-    if !RELEASES_FIT_CPU { return Err(no_release_for_cpu()); }
+    if !RELEASES_FIT_BUILD { return Err(no_release_for_build()); }
     let url = format!("{RELEASE_BASE}/latest/download/manifest.txt");
     let out = std::process::Command::new(crate::launch::system_program("curl.exe"))
         .args(["-sSL", "--retry", "1", "--max-time", "15", "-w", "\n__HTTP__%{http_code}", &url])

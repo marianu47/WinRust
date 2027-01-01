@@ -33,6 +33,9 @@
 
 <p align="center"><img src="docs/screenshots/taskbar.webp" alt="Normal 스타일의 WinRust 바탕 화면: 파란색과 주황색 배경 위의 Rust Explorer와 설정, 아래쪽 바에 표시된 앱 아이콘과 CPU, 메모리" width="100%"></p>
 
+> [!NOTE]
+> **이 저장소는 포크입니다.** 스크린샷을 업로드하지 않고, 바는 관리자 권한 없이 실행되며, 원본 프로젝트의 업데이트는 꺼져 있습니다. [FORK.md](FORK.md)(영어)를 참고하세요.
+
 > [!WARNING]
 > **먼저 확인하세요.** WinRust는 Windows Search를 끄고 작업 표시줄을 숨기며, 파일 탐색기를 셸에서 제외할 수 있습니다. 실행 파일은 코드 서명되지 않아 SmartScreen 경고가 표시될 수 있습니다. 설치 프로그램은 먼저 복원 지점 생성을 시도하지만(시스템 보호가 켜져 있을 때만, 24시간에 최대 한 번), 먼저 테스트용 PC나 가상 머신에서 사용해 보세요.
 >

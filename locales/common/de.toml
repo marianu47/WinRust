@@ -103,6 +103,7 @@
 "common_lib.purge" = "Apps entfernen"
 "common_lib.is_still_running_the_old_version" = "{} läuft noch in der alten Version"
 "common_lib.no_arm64_releases_build_the_newer_versio" = "Keine ARM64-Releases: Die neuere Version aus dem Quellcode erstellen."
+"common_lib.fork_takes_no_upstream_updates" = "Dies ist ein Fork: Er übernimmt keine Updates des Originalprojekts. Die neuere Version aus dem Quellcode erstellen."
 "common_lib.up_to_date" = "{}: auf dem neuesten Stand"
 "common_lib.update_failed_github_rate_limit_reached" = "Update fehlgeschlagen: GitHub-Ratenlimit erreicht. Bitte später erneut versuchen."
 "common_lib.update_failed_no_internet_connection_or" = "Update fehlgeschlagen: Keine Internetverbindung oder GitHub nicht erreichbar."

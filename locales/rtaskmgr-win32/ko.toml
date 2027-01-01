@@ -162,7 +162,7 @@
 "rtaskmgr.stops_windows_update_bits_delivery_optim" = "Windows Update, BITS, 배달 최적화, 인쇄, 원격 분석을 중지하고 OneDrive, Teams, Dropbox, Google Drive, 휴대폰과 연결, 위젯을 닫습니다. 켜져 있는 동안 코어의 절반 이상을 사용하는 백그라운드 프로그램은 효율성 모드가 적용됩니다(topbar 필요). '비활성화'하면 모두 다시 시작됩니다."
 "rtaskmgr.closes_steam_epic_battle_net_ea_ubisoft" = "Steam, Epic, Battle.net, EA, Ubisoft, GOG, Overwolf, Xbox 및 게임 바를 닫고 해당 서비스를 중지합니다. '비활성화'하면 런처를 다시 시작합니다."
 "rtaskmgr.drops_the_standby_list_cached_file_data" = "ISLC처럼 대기 목록(아무도 사용하지 않는 캐시된 파일 데이터)을 비웁니다. 여유 메모리가 부족할 때 게임 끊김을 줄이는 데 도움이 됩니다."
-"rtaskmgr.the_topbar_checks_memory_every_10_s_and" = "topbar가 10초마다 메모리를 확인하여 여유 메모리가 5%(최소 512MB) 미만이고 캐시가 1GB 초과일 때 캐시를 비웁니다(최대 1분에 한 번)."
+"rtaskmgr.while_open_task_manager_checks_memory" = "작업 관리자가 열려 있는 동안 10초마다 메모리를 확인하여 여유 메모리가 5%(최소 512MB) 미만이고 캐시가 1GB 초과일 때 캐시를 비웁니다(최대 1분에 한 번)."
 "rtaskmgr.programs_with_all_windows_minimized_get" = "모든 창이 최소화된 프로그램에 효율성 모드를 적용하고 메모리가 부족할 때 Windows가 먼저 회수합니다. 창을 복원하면 즉시 원래 속도로 돌아옵니다. 소리 재생/녹음 중이거나 바쁘게 작업 중이거나 트레이에만 있는 프로그램은 건드리지 않습니다."
 "rtaskmgr.the_windows_start_menu_widgets_and_phone" = "Windows 시작 메뉴, 위젯 및 휴대폰과 연결이 시작되지 않습니다(topbar가 대체). 알림과 텍스트 입력은 건드리지 않습니다."
 "rtaskmgr.disables_updater_services_and_tasks_of_a" = "Adobe, Mozilla, Dropbox, CCleaner, Opera, Apple, Zoom, OneDrive의 업데이터 서비스와 작업을 비활성화합니다. winget이 일주일에 한 번 모든 앱을 업데이트합니다. 브라우저는 자체 업데이트를 유지합니다."

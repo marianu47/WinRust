@@ -103,6 +103,7 @@
 "common_lib.purge" = "Rimuovi app"
 "common_lib.is_still_running_the_old_version" = "{} sta ancora eseguendo la versione precedente"
 "common_lib.no_arm64_releases_build_the_newer_versio" = "Nessuna versione ARM64: compila la versione più recente dai sorgenti."
+"common_lib.fork_takes_no_upstream_updates" = "Questo è un fork: non riceve gli aggiornamenti del progetto originale. Compila la versione più recente dal codice sorgente."
 "common_lib.up_to_date" = "{}: aggiornato"
 "common_lib.update_failed_github_rate_limit_reached" = "Aggiornamento non riuscito: limite di richieste di GitHub raggiunto. Riprova più tardi."
 "common_lib.update_failed_no_internet_connection_or" = "Aggiornamento non riuscito: nessuna connessione a Internet o GitHub non raggiungibile."

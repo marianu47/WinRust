@@ -122,7 +122,7 @@
 "rtaskmgr.stops_windows_update_bits_delivery_optim" = "Windows Update、BITS、配信の最適化、印刷、テレメトリを停止し、OneDrive、Teams、Dropbox、Google Drive、スマートフォン連携、ウィジェットを終了します。有効な間、コアの半分以上を使うバックグラウンドのプログラムは効率モードになります (topbar が必要)。「無効にする」とすべて再開します。"
 "rtaskmgr.closes_steam_epic_battle_net_ea_ubisoft" = "Steam、Epic、Battle.net、EA、Ubisoft、GOG、Overwolf、Xbox、Game Bar を終了し、それらのサービスを停止します。「無効にする」とランチャーを再び起動します。"
 "rtaskmgr.drops_the_standby_list_cached_file_data" = "ISLC のように、スタンバイ リスト (誰も使っていないキャッシュ済みのファイル データ) を破棄します。空きメモリがないときのゲームのカクつきに効果があります。"
-"rtaskmgr.the_topbar_checks_memory_every_10_s_and" = "topbar は 10 秒ごとにメモリを確認し、空きが 5% (最低 512 MB) 未満でキャッシュが 1 GB を超えているときにキャッシュを破棄します。最大で 1 分に 1 回です。"
+"rtaskmgr.while_open_task_manager_checks_memory" = "タスク マネージャーを開いている間は 10 秒ごとにメモリを確認し、空きが 5% (最低 512 MB) 未満でキャッシュが 1 GB を超えているときにキャッシュを破棄します。最大で 1 分に 1 回です。"
 "rtaskmgr.programs_with_all_windows_minimized_get" = "すべてのウィンドウを最小化したプログラムは効率モードになり、メモリ不足時には Windows がそこから先にメモリを回収します。ウィンドウを元に戻すとすぐに通常の速度に戻ります。音声を再生・録音中、処理中、またはトレイだけにあるプログラムには影響しません。"
 "rtaskmgr.the_windows_start_menu_widgets_and_phone" = "Windows のスタート メニュー、ウィジェット、スマートフォン連携は起動しません (topbar が代わりを務めます)。通知とテキスト入力には影響しません。"
 "rtaskmgr.disables_updater_services_and_tasks_of_a" = "Adobe、Mozilla、Dropbox、CCleaner、Opera、Apple、Zoom、OneDrive のアップデーター サービスとタスクを無効にし、winget がすべてのアプリを週に 1 回更新します。ブラウザーは引き続き自動更新されます。"

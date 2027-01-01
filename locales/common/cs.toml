@@ -75,6 +75,7 @@
 "common_lib.already_on_the_latest_developer_build" = "Již máte nejnovější vývojářské sestavení"
 "common_lib.plugin_refresh_pending" = "Obnovení zásuvných modulů čeká"
 "common_lib.no_arm64_releases_build_the_newer_versio" = "Pro ARM64 nejsou vydání: sestavte novější verzi ze zdrojového kódu."
+"common_lib.fork_takes_no_upstream_updates" = "Toto je fork: nepřebírá aktualizace původního projektu. Novější verzi sestavte ze zdrojového kódu."
 "common_lib.could_not_open_error_skipped" = "Nepodařilo se otevřít {0} (chyba {1}); přeskočeno"
 "common_lib.could_not_list_error_skipped" = "Nepodařilo se vypsat {0} (chyba {1}); přeskočeno"
 "common_lib.path_too_long_to_scan_error" = "Cesta je pro prohledávání příliš dlouhá: {0} (chyba {1})"

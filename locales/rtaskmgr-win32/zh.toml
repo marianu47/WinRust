@@ -122,7 +122,7 @@
 "rtaskmgr.stops_windows_update_bits_delivery_optim" = "停止 Windows Update、BITS、传递优化、打印、遥测；关闭 OneDrive、Teams、Dropbox、Google Drive、手机连接、小组件；开启期间，占用超过半个核心的后台程序会进入效率模式（需要 topbar）。「禁用」会重新启动所有项目。"
 "rtaskmgr.closes_steam_epic_battle_net_ea_ubisoft" = "关闭 Steam、Epic、Battle.net、EA、Ubisoft、GOG、Overwolf、Xbox 和 Game Bar，并停止其服务。「禁用」会重新启动这些启动器。"
 "rtaskmgr.drops_the_standby_list_cached_file_data" = "清空备用列表（无人持有的缓存文件数据），类似 ISLC。在没有可用内存时有助于缓解游戏卡顿。"
-"rtaskmgr.the_topbar_checks_memory_every_10_s_and" = "topbar 每 10 秒检查一次内存，当可用内存低于 5%（至少 512 MB）且缓存超过 1 GB 时清理缓存；每分钟最多一次。"
+"rtaskmgr.while_open_task_manager_checks_memory" = "任务管理器打开期间，每 10 秒检查一次内存，当可用内存低于 5%（至少 512 MB）且缓存超过 1 GB 时清理缓存；每分钟最多一次。"
 "rtaskmgr.programs_with_all_windows_minimized_get" = "所有窗口都已最小化的程序会进入效率模式，内存不足时 Windows 会先从它们那里回收内存。还原窗口后立即恢复全速。不影响正在播放或录制声音、正在忙碌或仅在托盘中的程序。"
 "rtaskmgr.the_windows_start_menu_widgets_and_phone" = "Windows 开始菜单、小组件和手机连接不会启动（由 topbar 取代）。通知和文本输入不受影响。"
 "rtaskmgr.disables_updater_services_and_tasks_of_a" = "禁用 Adobe、Mozilla、Dropbox、CCleaner、Opera、Apple、Zoom、OneDrive 的更新服务和任务；winget 每周更新一次所有应用。浏览器会自行更新。"

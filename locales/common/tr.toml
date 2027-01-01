@@ -103,6 +103,7 @@
 "common_lib.purge" = "Uygulamaları kaldır"
 "common_lib.is_still_running_the_old_version" = "{} hâlâ eski sürümü çalıştırıyor"
 "common_lib.no_arm64_releases_build_the_newer_versio" = "ARM64 sürümü yok: yeni sürümü kaynak koddan derleyin."
+"common_lib.fork_takes_no_upstream_updates" = "Bu bir çatal (fork): özgün projenin güncellemelerini almaz. Yeni sürümü kaynak koddan derleyin."
 "common_lib.up_to_date" = "{}: güncel"
 "common_lib.update_failed_github_rate_limit_reached" = "Güncelleme başarısız: GitHub istek sınırına ulaşıldı. Lütfen daha sonra tekrar deneyin."
 "common_lib.update_failed_no_internet_connection_or" = "Güncelleme başarısız: İnternet bağlantısı yok veya GitHub’a ulaşılamadı."

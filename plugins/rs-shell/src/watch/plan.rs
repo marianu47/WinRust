@@ -5,7 +5,7 @@
 pub(crate) const MAX_WAIT_MS: u32 = 60_000;
 /// Fast tick for shell grace/recovery and pre-handoff startup.
 pub(crate) const FAST_POLL_MS: u32 = 1_000;
-/// Bounded fallback when an elevated target (e.g. `topbar.exe` under `HighestAvailable`) refuses `OpenProcess(SYNCHRONIZE)`
+/// Bounded fallback when an elevated target (e.g. `topbar.exe` started as administrator) refuses `OpenProcess(SYNCHRONIZE)`
 /// due to UIPI/IL, or while monitoring for stray `explorer.exe` processes.
 pub(crate) const STEADY_FALLBACK_MS: u32 = 3_000;
 /// Fallback check interval for `ShellAppRuntime.exe` when no handle is held.

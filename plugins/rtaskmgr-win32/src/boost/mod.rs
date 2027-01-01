@@ -76,7 +76,7 @@ impl Id {
             Id::Game => tr!("rtaskmgr.stops_windows_update_bits_delivery_optim"),
             Id::Work => tr!("rtaskmgr.closes_steam_epic_battle_net_ea_ubisoft"),
             Id::MemNow => tr!("rtaskmgr.drops_the_standby_list_cached_file_data"),
-            Id::MemAuto => tr!("rtaskmgr.the_topbar_checks_memory_every_10_s_and"),
+            Id::MemAuto => tr!("rtaskmgr.while_open_task_manager_checks_memory"),
             Id::Calm => tr!("rtaskmgr.programs_with_all_windows_minimized_get"),
             Id::Shell => tr!("rtaskmgr.the_windows_start_menu_widgets_and_phone"),
             Id::Updaters => tr!("rtaskmgr.disables_updater_services_and_tasks_of_a"),
@@ -158,7 +158,7 @@ pub fn state(id: Id, is_admin: bool) -> State {
             Some(l) => State::Info(trf!("rtaskmgr.free_cache", crate::ui::fmt_mem(l.free), crate::ui::fmt_mem(l.standby))),
             None => State::Unavailable(tr!("rtaskmgr.no_seprofilesingleprocess_right").into()),
         },
-        Id::MemAuto | Id::Calm if !topbar_installed() => State::Unavailable(tr!("rtaskmgr.needs_the_topbar").into()),
+        Id::Calm if !topbar_installed() => State::Unavailable(tr!("rtaskmgr.needs_the_topbar").into()),
         Id::MemAuto => on(winrust_common::mem::auto_on()),
         Id::Calm => on(winrust_common::calm::auto_on()),
         // blocked while the bar was there: it must be possible to switch that off
@@ -221,7 +221,8 @@ fn run(id: Id, on: bool, donors: &[u32]) -> Result<String, String> {
             let f = if id == Id::Calm { winrust_common::calm::auto_file() } else { winrust_common::mem::auto_file() }.ok_or("ProgramData?")?;
             if on {
                 fs::create_dir_all(f.parent().unwrap()).and_then(|_| fs::write(&f, "1")).map_err(|e| e.to_string())?;
-                Ok(tr!("rtaskmgr.on_works_while_the_bar_runs").into())
+                // the cache needs administrator rights, which this window has and the bar does not (mem::auto_loop)
+                Ok(if id == Id::Calm { tr!("rtaskmgr.on_works_while_the_bar_runs") } else { tr!("rtaskmgr.on") }.into())
             } else {
                 let _ = fs::remove_file(&f);
                 if id == Id::Calm {

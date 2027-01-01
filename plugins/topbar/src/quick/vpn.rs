@@ -22,9 +22,15 @@ fn mullvad_window() -> Option<std::path::PathBuf> {
 pub fn vpn_app() -> Option<std::path::PathBuf> {
     let p = mullvad_window()?;
     if !running(MULLVAD_DAEMON) {
-        crate::shared::spawn(|| _ = quiet(&system32("net.exe"), &["start", MULLVAD_SERVICE]));
+        crate::shared::spawn(|| _ = mullvad_service("start"));
     }
     Some(p)
+}
+
+/// Starts or stops Mullvad's service. Only an administrator may, so Windows asks first. False: the user said no or it failed.
+fn mullvad_service(verb: &str) -> bool {
+    use winrust_common::power::{ElevatedOutcome, run_elevated};
+    run_elevated(&system32("net.exe").to_string_lossy(), &format!("{verb} {MULLVAD_SERVICE}")) == ElevatedOutcome::Succeeded
 }
 
 const MULLVAD_SERVICE: &str = "MullvadVPN";
@@ -43,9 +49,10 @@ pub(super) fn may_stop_mullvad(status: &str, lockdown: &str) -> bool {
     first == "disconnected" && lockdown.trim_end().to_lowercase().ends_with(": off")
 }
 
-/// Ends everything Mullvad runs once the VPN is off: the window and its child processes, then the service (about 450 MB
-/// together). The bar is elevated, so it may stop the service; the tile and its corner button start it again.
-fn close_mullvad(cli: &std::path::Path) {
+/// Closes Mullvad once the VPN is off: the window and its child processes, and with `service` its service too (about 450 MB
+/// together). Stopping the service asks for administrator rights, so only the tile's cross does it; the tile and its corner
+/// button start it again.
+fn close_mullvad(cli: &std::path::Path, service: bool) {
     if running(MULLVAD_DAEMON) {
         // `disconnect` returns before the tunnel is down
         let off = (0..20).any(|_| {
@@ -62,8 +69,8 @@ fn close_mullvad(cli: &std::path::Path) {
     if let Some(w) = mullvad_window() {
         winrust_common::proc::kill_exe(&w);
     }
-    if running(MULLVAD_DAEMON) {
-        quiet(&system32("net.exe"), &["stop", MULLVAD_SERVICE]); // returns once it has stopped
+    if service && running(MULLVAD_DAEMON) {
+        mullvad_service("stop"); // returns once it has stopped
     }
 }
 
@@ -71,7 +78,7 @@ fn close_mullvad(cli: &std::path::Path) {
 pub fn quit_vpn() {
     let Some(m) = mullvad() else { return };
     crate::shared::spawn_one(&VPN_BUSY, move || {
-        close_mullvad(&m);
+        close_mullvad(&m, true);
         read_vpn();
     });
 }
@@ -210,11 +217,13 @@ pub fn toggle_vpn() -> bool {
         match &m {
             Some(m) if on => {
                 quiet(m, &["disconnect"]);
-                close_mullvad(m); // not needed any more: nothing of it stays in memory
+                close_mullvad(m, false); // switching off must not bring a UAC prompt: the service stays until the tile's cross
             }
             Some(m) => {
                 if !running(MULLVAD_DAEMON) {
-                    quiet(&system32("net.exe"), &["start", MULLVAD_SERVICE]);
+                    if !mullvad_service("start") {
+                        return read_vpn(); // no service, no VPN: the tile goes back to off
+                    }
                     // started is not ready yet: the client fails until the service answers
                     for _ in 0..40 {
                         if quiet(m, &["status"]).is_some_and(|o| !o.trim().is_empty()) {

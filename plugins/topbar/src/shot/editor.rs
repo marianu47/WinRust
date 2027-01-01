@@ -1,6 +1,6 @@
 use super::*;
 
-use super::upload::{is_video};
+use super::messages::is_video;
 
 /// Puts a picture file on the clipboard as a bitmap (which the clipboard then owns).
 pub(crate) unsafe fn copy_image(file: &std::path::Path) -> bool {

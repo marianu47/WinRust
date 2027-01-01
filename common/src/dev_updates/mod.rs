@@ -128,6 +128,8 @@ pub trait HttpClient {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum DevError {
     UnsupportedArch,
+    /// A fork's build: upstream's developer builds are not its updates (`install::TAKES_UPSTREAM`).
+    Fork,
     GitMissing,
     GcmMissing,
     AuthRequired,
@@ -155,6 +157,7 @@ impl DevError {
     pub fn message(&self) -> String {
         match self {
             Self::UnsupportedArch => tr!("common_lib.this_cpu_architecture_is_not_supported_f").into(),
+            Self::Fork => crate::install::no_release_for_build(),
             Self::GitMissing => tr!("common_lib.git_for_windows_is_required_to_download").into(),
             Self::GcmMissing => tr!("common_lib.git_credential_manager_gcm_is_required").into(),
             Self::AuthRequired => tr!("common_lib.github_sign_in_through_gcm_is_required").into(),

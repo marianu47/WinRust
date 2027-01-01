@@ -83,7 +83,7 @@ fn run(uri: &str) {
         proc::kill_shell_explorers();
         let rx = rust_explorer_exe();
         if rx.is_file() && !proc::pids("rust-explorer.exe").into_iter().any(has_desktop) {
-            // with the user's normal token: the bar runs elevated and calls this from its own process, and an elevated desktop
+            // with the user's normal token: an elevated bar or installer calls this from its own process, and an elevated desktop
             // shuts out wallpaper apps (Wallpaper Engine, Lively): Windows refuses their 0x052C request for the window behind
             // the icons, sent from a normal process to an elevated one (UIPI, #840)
             let _ = crate::launch::executable_args(&rx, &["--desktop"]);
@@ -224,7 +224,7 @@ pub fn open_native(uri: &str) {
 }
 
 fn open_with(uri: &str, trigger: Trigger) {
-    // with the desktop user's normal token: topbar runs elevated, and an elevated rust-settings would skip UAC on
+    // with the desktop user's normal token: topbar may run elevated, and an elevated rust-settings would skip UAC on
     // security changes, leak elevation to its children, and break drag-and-drop via UIPI (#2822)
     if own_launch(trigger, native(), uri, own_exe, crate::launch::executable_args) {
         return;

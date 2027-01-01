@@ -103,6 +103,7 @@
 "common_lib.purge" = "Apps verwijderen"
 "common_lib.is_still_running_the_old_version" = "De oude versie van {} is nog actief"
 "common_lib.no_arm64_releases_build_the_newer_versio" = "Geen ARM64-releases: bouw de nieuwere versie zelf vanuit de broncode."
+"common_lib.fork_takes_no_upstream_updates" = "Dit is een fork: updates van het oorspronkelijke project worden niet geïnstalleerd. Bouw de nieuwere versie uit de broncode."
 "common_lib.up_to_date" = "{}: up-to-date"
 "common_lib.update_failed_github_rate_limit_reached" = "Update mislukt: de aanvraaglimiet van GitHub is bereikt. Probeer het later opnieuw."
 "common_lib.update_failed_no_internet_connection_or" = "Update mislukt: geen internetverbinding of GitHub is niet bereikbaar."

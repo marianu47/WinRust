@@ -14,7 +14,7 @@ fn main() {
                 if GetLastError() == ERROR_ALREADY_EXISTS { std::process::exit(0); }
             }
             winrust_common::launch::detach_console(); // console exe, but the watchdog needs no window
-            watchdog::run(); // brings the taskbar back if topbar dies (global Win+ hotkeys live in topbar's elevated hook)
+            watchdog::run(); // brings the taskbar back if topbar dies (global Win+ hotkeys live in topbar's hook)
             0
         }
         _ => {

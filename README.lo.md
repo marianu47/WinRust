@@ -33,6 +33,9 @@
 
 <p align="center"><img src="docs/screenshots/taskbar.webp" alt="ໜ້າຈໍ WinRust ໃນທີມປົກກະຕິ (Normal): ແຖບສີເຂັ້ມພ້ອມໄອຄອນແອັບ, ວິດເຈັດ CPU ແລະ ໜ່ວຍຄວາມຈຳ ເທິງພາບພື້ນຫຼັງ Windows 11 ທີ່ສະອາດ" width="100%"></p>
 
+> [!NOTE]
+> **This is a fork.** Screenshots are never uploaded, the bar runs without administrator rights, and updates from upstream are off. See [FORK.md](FORK.md).
+
 > [!WARNING]
 > **ອ່ານຂໍ້ນີ້ກ່ອນ.** WinRust ຈະປິດ Windows Search, ເຊື່ອງແຖບວຽກເດີມ ແລະ ສາມາດປິດ Explorer ທີ່ເປັນ shell ຫຼັກໄດ້. ໄຟລ໌ exe ຍັງບໍ່ໄດ້ code-sign, ດັ່ງນັ້ນ SmartScreen ຈະຂຶ້ນແຈ້ງເຕືອນ. ຕົວຕິດຕັ້ງຈະພະຍາຍາມສ້າງຈຸດກູ້ຄືນລະບົບ (restore point) ກ່ອນ (Windows ຈະສ້າງໃຫ້ສະເພາະເມື່ອເປີດ System Protection ໄວ້, ສູງສຸດ 1 ຄັ້ງຕໍ່ 24 ຊົ່ວໂມງ), ສະນັ້ນຄວນທົດລອງໃນເຄື່ອງສຳຮອງ ຫຼື VM ກ່ອນ.
 >

@@ -54,8 +54,8 @@ pub(crate) fn return_to_stable(approved_ver: &str) -> Result<String, String> {
     if ver(approved_ver.trim()).is_none() {
         return Err(trf!("installer.invalid_stable_version_2", approved_ver = approved_ver));
     }
-    if !i18n::install::RELEASES_FIT_CPU {
-        return Err(i18n::install::no_release_for_cpu());
+    if !i18n::install::RELEASES_FIT_BUILD {
+        return Err(i18n::install::no_release_for_build());
     }
     let Some(lock) = UpdateLock::acquire() else {
         return Err(tr!("installer.autoupdate_already_running_2").into());
@@ -119,8 +119,8 @@ pub(crate) fn return_to_stable(approved_ver: &str) -> Result<String, String> {
 
 /// Fetches the latest Stable manifest version over stdout without creating temp files or writing `update-state.txt`.
 pub(crate) fn probe_stable_version_readonly() -> Result<String, String> {
-    if !i18n::install::RELEASES_FIT_CPU {
-        return Err(i18n::install::no_release_for_cpu());
+    if !i18n::install::RELEASES_FIT_BUILD {
+        return Err(i18n::install::no_release_for_build());
     }
     i18n::install::latest_stable_version()
 }
@@ -169,6 +169,9 @@ pub(crate) fn probe_dev_outcome() -> Result<DevProbeOutcome, DevError> {
         };
         let _ = write_dev_update_state(now_secs(), None, &note);
         return Ok(DevProbeOutcome::RefreshPending(installed));
+    }
+    if !i18n::install::TAKES_UPSTREAM {
+        return Err(DevError::Fork);
     }
     let arch = Arch::current().ok_or(DevError::UnsupportedArch)?;
     // Prefer the Ed25519-signed rolling `dev` pre-release when a signing key is configured.

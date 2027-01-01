@@ -146,7 +146,7 @@ pub fn run() {
 }
 
 /// One try: the taskbar back, then, with `restart`, the bar. The bar's own logon task (`topbar`, made by the installer) starts
-/// it elevated, as at sign-in, and the user may run their own task without elevation. Without that task (a Run-key install,
+/// it as at sign-in. Without that task (a Run-key install,
 /// user mode) the exe itself, with this process's normal rights. Returns what happened, for the log.
 fn recover(topbar: &Path, end: End, restart: bool) -> String {
     let restore = Command::new(topbar).arg("--restore").creation_flags(NO_WINDOW).status();

@@ -55,8 +55,8 @@ pub use transition::{
 };
 pub use transition::write_atomic;
 pub use updates::{
-    RELEASE_BASE, RELEASES_FIT_CPU, check_latest_unelevated, friendly_update_error,
-    is_fullscreen_or_busy, is_up_to_date, latest_stable_version, no_release_for_cpu,
+    RELEASE_BASE, RELEASES_FIT_BUILD, TAKES_UPSTREAM, check_latest_unelevated, friendly_update_error,
+    is_fullscreen_or_busy, is_up_to_date, latest_stable_version, no_release_for_build,
     parse_apply_uri, parse_manifest_version, parse_ver, up_to_date,
 };
 
@@ -126,15 +126,15 @@ pub const fn releases_fit_arch(arch: &str) -> bool {
     matches!(arch.as_bytes(), b"x86_64")
 }
 
-/// Whether automatic updates are enabled given CPU release support and the `AutoUpdate` registry DWORD.
+/// Whether automatic updates are enabled given release support (this CPU, and not a fork) and the `AutoUpdate` registry DWORD.
 /// Official releases are x64-only, so non-x64 builds keep automatic updates off and never enable the task.
 pub const fn autoupdate_enabled_for(releases_fit_cpu: bool, reg_value: Option<u32>) -> bool {
     releases_fit_cpu && !matches!(reg_value, Some(0))
 }
 
-/// Whether automatic updates are enabled (`HKLM\...\Uninstall\WinRust\AutoUpdate != 0`) and official releases match this CPU.
+/// Whether automatic updates are enabled (`HKLM\...\Uninstall\WinRust\AutoUpdate != 0`) and official releases fit this build.
 pub fn autoupdate_enabled() -> bool {
-    autoupdate_enabled_for(RELEASES_FIT_CPU, crate::reg::get_dword(ARP_KEY, "AutoUpdate"))
+    autoupdate_enabled_for(RELEASES_FIT_BUILD, crate::reg::get_dword(ARP_KEY, "AutoUpdate"))
 }
 
 /// Whether the background watcher should only notify (ask before installing) instead of silently installing updates.

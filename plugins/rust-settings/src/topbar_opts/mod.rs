@@ -183,19 +183,11 @@ pub(super) fn set_clock_format(f: ClockFormat) {
 pub(super) const HIDE_SLIDE_FILE: &str = "topbar-hide-slide.txt";
 pub(super) const HIDE_START_POWER_FILE: &str = "topbar-hide-start-power.txt";
 pub(super) const SHOT_AUTOCOPY_FILE: &str = "topbar-shot-autocopy.txt";
-pub(super) const SHOT_AUTOUPLOAD_FILE: &str = "topbar-shot-autoupload.txt";
 pub(super) const START_POWER_FLAG_BASE: u8 = 90;
 pub(super) fn hide_slide_index(v: u32) -> usize { match v { 1 => 1, 2 => 2, _ => 0 } }
 pub(super) fn toggle_shot_autocopy_in(dir: &std::path::Path) -> u32 {
     let next = (read_opt_in(dir, SHOT_AUTOCOPY_FILE).unwrap_or(0) == 0) as u32;
     write_opt_in(dir, SHOT_AUTOCOPY_FILE, next);
-    if next != 0 { write_opt_in(dir, SHOT_AUTOUPLOAD_FILE, 0); }
-    next
-}
-pub(super) fn set_shot_autoupload_in(dir: &std::path::Path, val: u32) -> u32 {
-    let next = if val <= 4 { val } else { 0 };
-    write_opt_in(dir, SHOT_AUTOUPLOAD_FILE, next);
-    if next != 0 { write_opt_in(dir, SHOT_AUTOCOPY_FILE, 0); }
     next
 }
 
@@ -822,43 +814,16 @@ mod tests {
     }
 
     #[test]
-    fn shot_autoupload_choice_round_trips_and_enforces_mutual_exclusion() {
-        let (labels, sel) = choices(38);
-        assert_eq!(labels, [
-            tr!("rust_settings.off_12"),
-            tr!("rust_settings.k_1_hour"),
-            tr!("rust_settings.k_12_hours"),
-            tr!("rust_settings.k_24_hours"),
-            tr!("rust_settings.k_72_hours"),
-        ]);
-        assert!(sel.is_some_and(|i| i < 5));
-        for i in 0..=4 {
-            assert_eq!(sections::shot_autoupload_index(sections::shot_autoupload_value(i)), i);
-        }
-        assert_eq!(sections::shot_autoupload_index(5), 0);
-        assert_eq!(sections::shot_autoupload_index(u32::MAX), 0);
-        assert_eq!(sections::shot_autoupload_value(9), 0);
-        let shots = sections::rows_for(cards::TopbarView::Shots);
-        let copy_pos = shots.iter().position(|r| matches!(r, Row::Hint(inner, _) if matches!(inner.as_ref(), Row::Switch(_, _, Op::BarFlag(89))))).expect("auto-copy row");
-        assert!(matches!(&shots[copy_pos + 1], Row::Hint(inner, _) if matches!(inner.as_ref(), Row::Cycle(_, _, Op::BarOpt(38)))));
-        assert!(editors::extra_choices(38).is_none());
-        assert!(include_str!("editors.rs").contains("\"topbar-shot-autoupload.txt\""));
-        let dir = std::env::temp_dir().join(format!("wr_shot_autoupload_opt_test_{}", std::process::id()));
+    fn auto_copy_flips_and_no_upload_choice_is_offered() {
+        let (labels, sel) = choices(38); // the id of the removed upload choice stays free
+        assert!(labels.is_empty() && sel.is_none());
+        let dir = std::env::temp_dir().join(format!("wr_shot_autocopy_opt_test_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         assert_eq!(toggle_shot_autocopy_in(&dir), 1);
         assert_eq!(read_opt_in(&dir, SHOT_AUTOCOPY_FILE), Some(1));
-        assert_eq!(set_shot_autoupload_in(&dir, 2), 2);
-        assert_eq!(read_opt_in(&dir, SHOT_AUTOUPLOAD_FILE), Some(2));
+        assert_eq!(toggle_shot_autocopy_in(&dir), 0);
         assert_eq!(read_opt_in(&dir, SHOT_AUTOCOPY_FILE), None);
-        assert_eq!(toggle_shot_autocopy_in(&dir), 1);
-        assert_eq!(read_opt_in(&dir, SHOT_AUTOCOPY_FILE), Some(1));
-        assert_eq!(read_opt_in(&dir, SHOT_AUTOUPLOAD_FILE), None);
-        assert_eq!(set_shot_autoupload_in(&dir, 0), 0);
-        assert_eq!(read_opt_in(&dir, SHOT_AUTOCOPY_FILE), Some(1));
-        assert_eq!(read_opt_in(&dir, SHOT_AUTOUPLOAD_FILE), None);
-        assert_eq!(set_shot_autoupload_in(&dir, 99), 0);
-        assert_eq!(read_opt_in(&dir, SHOT_AUTOUPLOAD_FILE), None);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

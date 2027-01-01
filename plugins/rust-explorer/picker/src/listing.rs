@@ -81,7 +81,7 @@ impl Reader {
                     Want::List => false,
                     Want::File => path.is_file(),
                     Want::Folder => path.is_dir(),
-                    // the topbar runs elevated; the list below fails when the folder is not there
+                    // the program that asks may run elevated; the list below fails when the folder is not there
                     Want::New => { let _ = winrust_common::user_fs::run(|| fs::create_dir(&path)); false }
                 };
                 let result = if picked {

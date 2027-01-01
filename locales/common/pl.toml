@@ -103,6 +103,7 @@
 "common_lib.purge" = "Usuwanie aplikacji"
 "common_lib.is_still_running_the_old_version" = "{} nadal działa w starej wersji"
 "common_lib.no_arm64_releases_build_the_newer_versio" = "Brak wydań dla ARM64: zbuduj nowszą wersję ze źródeł."
+"common_lib.fork_takes_no_upstream_updates" = "To jest fork: nie pobiera aktualizacji oryginalnego projektu. Zbuduj nowszą wersję z kodu źródłowego."
 "common_lib.up_to_date" = "{}: aktualne"
 "common_lib.update_failed_github_rate_limit_reached" = "Aktualizacja nie powiodła się: przekroczono limit zapytań GitHuba. Spróbuj ponownie później."
 "common_lib.update_failed_no_internet_connection_or" = "Aktualizacja nie powiodła się: brak połączenia z internetem lub nie można połączyć się z GitHubem."

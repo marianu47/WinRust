@@ -1,6 +1,6 @@
-//! Elevation asked for from the bar. The bar runs elevated, so its own `runas` shows no UAC prompt, and a program planted
-//! behind a user-writable shortcut would get admin rights silently. A copy of the bar with the desktop user's token asks
-//! instead: Windows then always shows the prompt.
+//! Elevation asked for from the bar. The bar has the user's normal rights, so Windows always shows the UAC prompt. A copy
+//! of the bar asks: `ShellExecuteW` returns only after the answer, and the bar must not stand still until then. The copy
+//! gets the desktop user's token, so the prompt also comes when somebody started the bar itself as administrator.
 
 use super::*;
 
@@ -9,7 +9,7 @@ const FLAG: &str = "--runas";
 /// Runs `file` with its command line `args` as administrator, after the UAC prompt.
 pub(crate) unsafe fn runas(file: &str, args: &str) {
     AllowSetForegroundWindow(u32::MAX); // else the prompt only flashes behind other windows
-    // no fallback to the bar's own `runas`: nothing starting is better than starting without a prompt
+    // no fallback to the bar's own `runas`: started as administrator it would show no prompt
     if let Ok(me) = std::env::current_exe() {
         winrust_common::launch::executable_cmdline(&me, &command_line(file, args));
     }

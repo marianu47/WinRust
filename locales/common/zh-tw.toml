@@ -103,6 +103,7 @@
 "common_lib.purge" = "移除應用程式"
 "common_lib.is_still_running_the_old_version" = "{} 仍在執行舊版本"
 "common_lib.no_arm64_releases_build_the_newer_versio" = "沒有 ARM64 版本：請從原始碼建置新版本。"
+"common_lib.fork_takes_no_upstream_updates" = "這是分支版本：不會安裝原專案的更新。請從原始碼建置較新的版本。"
 "common_lib.up_to_date" = "{}：已是最新版本"
 "common_lib.update_failed_github_rate_limit_reached" = "更新失敗：已達 GitHub 請求頻率限制，請稍後再試。"
 "common_lib.update_failed_no_internet_connection_or" = "更新失敗：沒有網路連線或無法連線至 GitHub。"

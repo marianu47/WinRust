@@ -103,6 +103,7 @@
 "common_lib.purge" = "アプリを削除"
 "common_lib.is_still_running_the_old_version" = "{} は古いバージョンのまま実行中です"
 "common_lib.no_arm64_releases_build_the_newer_versio" = "ARM64 版のリリースはありません。新しいバージョンはソースからビルドしてください。"
+"common_lib.fork_takes_no_upstream_updates" = "これはフォーク版です。元のプロジェクトの更新は適用されません。新しいバージョンはソースからビルドしてください。"
 "common_lib.up_to_date" = "{}: 最新です"
 "common_lib.update_failed_github_rate_limit_reached" = "更新エラー: GitHub のレート制限に達しました。しばらくしてから再試行してください。"
 "common_lib.update_failed_no_internet_connection_or" = "更新エラー: インターネット接続がないか、GitHub に接続できません。"

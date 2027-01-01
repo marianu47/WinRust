@@ -216,6 +216,9 @@ pub fn set_lang(l: Lang) -> bool {
         None => false,
     };
     if ok {
+        if launch::elevated() {
+            style::let_users_write(&["lang.txt"]); // made by the installer: Settings and the bar change the language too
+        }
         unsafe { windows_sys::Win32::UI::WindowsAndMessaging::PostMessageW(windows_sys::Win32::UI::WindowsAndMessaging::HWND_BROADCAST, style::msg(), 0, 0) };
     }
     ok

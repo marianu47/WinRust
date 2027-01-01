@@ -80,6 +80,10 @@ pub(crate) fn check_dev_builds_anon() {
     };
     ping();
     std::thread::spawn(move || {
+        if !winrust_common::install::TAKES_UPSTREAM {
+            finish_dev_check(ep, Err(DevError::Fork), None);
+            return;
+        }
         let Some(arch) = Arch::current() else {
             finish_dev_check(ep, Err(DevError::UnsupportedArch), None);
             return;
